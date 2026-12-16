@@ -1,5 +1,7 @@
 """---------------------------------------------------------------- 
 
+Dungeon RPG
+
 Name:        Marina Marris
 
 Course:      CS 1430, Section 2, Fall 2026 
@@ -298,7 +300,7 @@ def main():
         loseFlag, enemyName, playerHP = battle_ongoing(gameLevel, playerATK, playerDEF, playerHP, enemyName, enemyATK, enemyDEF, enemyHP, luckStat)
         if loseFlag == True:
             death_screen(gameLevel, enemyName, earnedMoney, weaponHeld, armorHeld, playerATK, playerDEF)
-            print("Death Screen Placeholder")
+            #print("Death Screen Placeholder")
             break
         else:
             earnedMoney, playerHP = battle_won(gameLevel, enemyName, earnedMoney, playerHP)
@@ -314,3 +316,63 @@ def main():
 
 if __name__ == '__main__': 
     main() 
+"""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# to replay, restart the debugger
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"""
