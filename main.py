@@ -105,7 +105,6 @@ def enemy_deals_damage(gameLevel, enemyName, enemyATK, playerDEF, playerHP, play
     split_text()
     return playerHP
 
-
 def battle_won(gameLevel, enemyName, earnedMoney, playerHP):
     print(f"As it flees, the {enemyName} drops {GOLD_DROPS[gameLevel]} GOLD!")
     earnedMoney = earnedMoney + GOLD_DROPS[gameLevel]
@@ -128,15 +127,15 @@ def shopping(gameLevel, earnedMoney, playerHP, weaponHeld, weaponATK, weaponDEF,
     print(" ")
     print("You may buy up to 2 items. The items currently for sale are:")
     print(f"  -  Healing Elixir: +{HEALING_BOOSTS[gameLevel]} HP  --  {HEALING_PRICES[gameLevel]} GOLD")
-    if (gameLevel >= 4) and (luckStat == 0) is True:
+    if (gameLevel >= 4) and (luckStat == 0) == True:
         print(f"  -  Lucky Charm: Gamble for extra DMG  --  {LUCK_PRICE} GOLD")
-    if (LIST_WEAPONS[nextWeapon] == "ignore") is False:
+    if (LIST_WEAPONS[nextWeapon] == "ignore") == False:
         print(f"  -  {LIST_WEAPONS[nextWeapon]}: {WEAPON_STATS[nextWeapon*2]} ATK, {WEAPON_STATS[(nextWeapon*2)+1]} DEF  --  {WEAPON_PRICES[nextWeapon]} GOLD")
-    if (LIST_ARMORS[nextArmor] == "ignore") is False:
+    if (LIST_ARMORS[nextArmor] == "ignore") == False:
         print(f"  -  {LIST_ARMORS[nextArmor]}: {ARMOR_STATS[nextArmor*2]} ATK, {ARMOR_STATS[(nextArmor*2)+1]} DEF  --  {ARMOR_PRICES[nextArmor]} GOLD")
     split_text()
     while itemsBought < 2:
-        if (gameLevel >= 4) and (luckStat == 0) is True:
+        if (gameLevel >= 4) and (luckStat == 0) == True:
             selection1 = input("To buy an Elixir, type E. To buy the Charm, press C. To buy the weapon, type W. To buy the armor, type R. To buy nothing, type N. ")
         else:
             selection1 = input("To buy an Elixir, type E. To buy the weapon, type W. To buy the armor, type R. To buy nothing, type N. ")
@@ -156,7 +155,7 @@ def shopping(gameLevel, earnedMoney, playerHP, weaponHeld, weaponATK, weaponDEF,
         elif selection1 == "C" or selection1 == "c":
             if gameLevel < 4: # typing C without being prompted failsafe
                 print("That's not for sale today.")
-            elif (luckStat == 0) is False:
+            elif (luckStat == 0) == False:
                 print("You can only have one Lucky Charm.")
             elif earnedMoney - LUCK_PRICE >= 0:
                 itemsBought = itemsBought + 1
@@ -164,7 +163,7 @@ def shopping(gameLevel, earnedMoney, playerHP, weaponHeld, weaponATK, weaponDEF,
                 print(f"You purchased the Lucky Charm for {LUCK_PRICE} GOLD! Your luck has changed...")
                 luckStat = LUCK_BASE + random.randint(-3,4) # 4-11
         elif selection1 == "W" or selection1 == "w":
-            if (LIST_WEAPONS[nextWeapon] == "ignore") is True:
+            if (LIST_WEAPONS[nextWeapon] == "ignore") == True:
                 print("There are no weapons left to buy!")
             elif weaponBought == True:
                 print("You already bought a weapon!")
@@ -178,7 +177,7 @@ def shopping(gameLevel, earnedMoney, playerHP, weaponHeld, weaponATK, weaponDEF,
             else:
                 print("You cannot afford that.")
         elif selection1 == "R" or selection1 == "r":
-            if (LIST_ARMORS[nextArmor] == "ignore") is True:
+            if (LIST_ARMORS[nextArmor] == "ignore") == True:
                 print("There are no armors left to buy!")
             elif armorBought == True:
                 print("You already bought an armor!")
@@ -204,6 +203,10 @@ def death_screen(gameLevel, enemyName, earnedMoney, weaponHeld, armorHeld, playe
     split_text()
     print(f"{finalScoreName}'s Final Results:")
     print(f"You made it to the {enemyName} fight in Level {gameLevel+1}.")
+    if (gameLevel == 0) == False:
+        print("You defeated:")
+        for defeated in range(0,(gameLevel)):
+            print(f"  -  {LIST_ENEMIES[defeated]}")
     print(f"Your final weapon and armor were the {weaponHeld} and the {armorHeld}.") # v
     print(f"You had {playerATK} ATK and {playerDEF} DEF. You left behind {earnedMoney} GOLD.") # might make this a function
     thank_you(finalScoreName)
@@ -224,6 +227,7 @@ def game_win(earnedMoney, weaponHeld, armorHeld, playerATK, playerDEF):
     finalScoreName = input("Please enter your name: ")
     split_text()
     print(f"{finalScoreName}'s Final Results:")
+    print("You defeated every single enemy!")
     print(f"Your final weapon and armor were the {weaponHeld} and the {armorHeld}.") # v
     print(f"You had {playerATK} ATK and {playerDEF} DEF. You escaped with {earnedMoney} GOLD.") # might make this a function
     thank_you(finalScoreName)
@@ -231,8 +235,6 @@ def game_win(earnedMoney, weaponHeld, armorHeld, playerATK, playerDEF):
 """
     
 def game_start():  #check for first playthrough?
-    
-    
     
 def equip_weapon(newWeapon, currentWeapon, wepATK, wepDEF):
     reply1 = input(f"Equip the {newWeapon}? Type Y to equip: ") # does input f even work?
@@ -309,13 +311,11 @@ def main():
         earnedMoney, playerATK, playerDEF, playerHP, weaponHeld, armorHeld, luckStat = shopping(gameLevel, earnedMoney, playerHP, weaponHeld, weaponATK, weaponDEF, armorHeld, armorATK, armorDEF, luckStat)
     if gameLevel == 9 and loseFlag == False:
         game_win(earnedMoney, weaponHeld, armorHeld, playerATK, playerDEF)
-        
-    
-    #print("if you see this something broke please let me know - marina")
 
 
 if __name__ == '__main__': 
     main() 
+
 """
 
 
